@@ -1,0 +1,40 @@
+@model TP02_EFCore_CRUD.Models.Movie
+@{
+    ViewData["Title"] = "Modifier — " + Model.Name;
+}
+
+<h2>Modifier le film</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" />
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label fw-semibold">Titre du film</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="GenreId" class="form-label fw-semibold">Genre</label>
+                <select asp-for="GenreId" asp-items="ViewBag.GenreId" class="form-select">
+                    <option value="">-- Sélectionnez un genre --</option>
+                </select>
+                <span asp-validation-for="GenreId" class="text-danger small"></span>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-warning">Enregistrer</button>
+                <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

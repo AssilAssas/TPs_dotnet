@@ -1,0 +1,30 @@
+## .NET / ASP.NET Core
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.db
+*.db-shm
+*.db-wal
+
+## User secrets
+**/appsettings.Development.json
+
+## Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+## NuGet
+*.nupkg
+.nuget/
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Uploads (optionnel : garder le dossier vide)
+src/TP03_EFCore_Relations_SeedData/wwwroot/uploads/*
+!src/TP03_EFCore_Relations_SeedData/wwwroot/uploads/.gitkeep

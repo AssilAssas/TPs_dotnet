@@ -1,0 +1,35 @@
+@model List<TP04_Architecture_Services_Layout.Models.Genre>
+@{
+    ViewData["Title"] = "Genres";
+}
+
+<h2 class="page-title">All Genres</h2>
+
+<table class="table table-custom">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Movies</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var genre in Model)
+        {
+            <tr>
+                <td>@genre.Id</td>
+                <td>@genre.Name</td>
+                <td><span class="badge bg-secondary">@genre.Movies.Count</span></td>
+                <td>
+                    <a asp-controller="Genre" asp-action="Details" asp-route-id="@genre.Id" class="btn btn-sm btn-detail">
+                        Details
+                    </a>
+                    <a asp-controller="Movie" asp-action="ByGenre" asp-route-genreId="@genre.Id" class="btn btn-sm btn-outline-secondary">
+                        View Movies
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,32 @@
+@model TP02_EFCore_CRUD.Models.Movie
+@{
+    ViewData["Title"] = "Supprimer — " + Model.Name;
+}
+
+<h2 class="text-danger">Confirmer la suppression</h2>
+<hr />
+
+<div class="alert alert-warning">
+    <strong>Attention !</strong> Voulez-vous vraiment supprimer le film <strong>« @Model.Name »</strong> ?
+    Cette action est irréversible.
+</div>
+
+<dl class="row mb-4">
+    <dt class="col-sm-2">ID</dt>
+    <dd class="col-sm-10">@Model.Id</dd>
+
+    <dt class="col-sm-2">Titre</dt>
+    <dd class="col-sm-10">@Model.Name</dd>
+
+    <dt class="col-sm-2">Genre</dt>
+    <dd class="col-sm-10">
+        <span class="badge bg-primary">@(Model.Genre?.Name ?? "—")</span>
+    </dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Oui, supprimer</button>
+    <a asp-action="Index" class="btn btn-secondary ms-2">Annuler</a>
+</form>

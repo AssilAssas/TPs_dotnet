@@ -1,0 +1,36 @@
+@model TP02_EFCore_CRUD.Models.Genre
+@{
+    ViewData["Title"] = "Détails — " + Model.Name;
+}
+
+<h2>Genre : <span class="text-primary">@Model.Name</span></h2>
+<hr />
+
+<dl class="row mb-4">
+    <dt class="col-sm-2">ID</dt>
+    <dd class="col-sm-10">@Model.Id</dd>
+    <dt class="col-sm-2">Nom</dt>
+    <dd class="col-sm-10">@Model.Name</dd>
+    <dt class="col-sm-2">Films</dt>
+    <dd class="col-sm-10">@Model.Movies.Count film(s)</dd>
+</dl>
+
+@if (Model.Movies.Any())
+{
+    <h5 class="mb-2">Films dans ce genre :</h5>
+    <ul class="list-group mb-3">
+        @foreach (var movie in Model.Movies)
+        {
+            <li class="list-group-item d-flex justify-content-between">
+                <span>@movie.Name</span>
+                <a asp-controller="Movie" asp-action="Details" asp-route-id="@movie.Id"
+                   class="btn btn-sm btn-outline-info">Voir</a>
+            </li>
+        }
+    </ul>
+}
+
+<div class="mt-3">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Modifier</a>
+    <a asp-action="Index" class="btn btn-secondary ms-2">Retour à la liste</a>
+</div>

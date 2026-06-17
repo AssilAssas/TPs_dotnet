@@ -1,0 +1,58 @@
+@model TP04_Architecture_Services_Layout.Models.Genre
+@{
+    ViewData["Title"] = "Genre Details";
+}
+
+<h2 class="page-title">Genre: @Model.Name</h2>
+
+<div class="detail-card">
+    <div class="detail-row">
+        <span class="detail-label">ID</span>
+        <span>@Model.Id</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Name</span>
+        <span>@Model.Name</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Total Movies</span>
+        <span>@Model.Movies.Count</span>
+    </div>
+</div>
+
+<h4 class="mt-4 mb-3">Movies in this Genre</h4>
+
+@if (!Model.Movies.Any())
+{
+    <div class="alert alert-info">No movies in this genre yet.</div>
+}
+else
+{
+    <table class="table table-custom">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Title</th>
+                <th>Year</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var movie in Model.Movies)
+            {
+                <tr>
+                    <td>@movie.Id</td>
+                    <td>@movie.Name</td>
+                    <td>@movie.Year</td>
+                    <td>
+                        <a asp-controller="Movie" asp-action="Details" asp-route-id="@movie.Id" class="btn btn-sm btn-detail">
+                            Details
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-controller="Genre" asp-action="Index" class="btn btn-outline-secondary mt-3">Back to Genres</a>

@@ -1,0 +1,86 @@
+/* TP02 EF Core CRUD — site.css */
+
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html { font-size: 16px; }
+}
+
+body {
+    margin-bottom: 70px;
+    background-color: #f8f9fa;
+}
+
+/* Navbar */
+.navbar-brand {
+    font-size: 1.3rem;
+    letter-spacing: 0.03em;
+}
+
+/* Cards */
+.card {
+    border-radius: 0.5rem;
+}
+
+/* Tables */
+.table th {
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+/* Badges */
+.badge {
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+/* Buttons */
+.btn-sm {
+    padding: 0.2rem 0.6rem;
+    font-size: 0.8rem;
+}
+
+.btn:focus,
+.btn:active:focus,
+.form-control:focus,
+.form-select:focus {
+    box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.35);
+}
+
+/* Forms */
+.form-label {
+    font-size: 0.9rem;
+}
+
+/* Page title */
+h2 {
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 0.25rem;
+}
+
+/* Pagination active */
+.btn-group .btn-dark {
+    font-weight: 700;
+}
+
+/* Footer */
+footer {
+    font-size: 0.82rem;
+    color: #6c757d;
+}
+
+/* Alerts in forms */
+.alert-danger:empty {
+    display: none;
+}

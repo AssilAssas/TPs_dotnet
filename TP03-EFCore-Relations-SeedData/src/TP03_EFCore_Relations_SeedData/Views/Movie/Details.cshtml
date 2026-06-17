@@ -1,0 +1,36 @@
+@model TP03_EFCore_Relations_SeedData.Models.Movie
+@{
+    ViewData["Title"] = "Movie Details";
+}
+
+<div class="tp-container">
+    <h2 class="tp-title">Details</h2>
+    <h4 class="tp-subtitle">Movie</h4>
+    <hr />
+
+    @if (!string.IsNullOrEmpty(Model.PhotoPath))
+    {
+        <div class="tp-photo-preview">
+            <img src="@Model.PhotoPath" alt="@Model.Name" class="tp-photo" />
+        </div>
+    }
+
+    <dl class="tp-dl">
+        <dt>Name</dt>
+        <dd>@Model.Name</dd>
+
+        <dt>Genre</dt>
+        <dd>@Model.Genre?.GenreName</dd>
+
+        <dt>Movie Added</dt>
+        <dd>@Model.MovieAdded.ToString("dd/MM/yyyy HH:mm")</dd>
+
+        <dt>Photo Path</dt>
+        <dd>@(Model.PhotoPath ?? "No photo")</dd>
+    </dl>
+
+    <div class="tp-btn-group">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="tp-btn tp-btn-primary">Edit</a>
+        <a asp-action="Index" class="tp-link-back">Back to List</a>
+    </div>
+</div>

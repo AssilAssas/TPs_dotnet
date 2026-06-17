@@ -1,0 +1,26 @@
+@model TP03_EFCore_Relations_SeedData.Models.Customer
+@{
+    ViewData["Title"] = "Delete Customer";
+}
+
+<div class="tp-container">
+    <h2 class="tp-title">Delete</h2>
+    <h4 class="tp-subtitle">Are you sure you want to delete this customer?</h4>
+    <hr />
+
+    <dl class="tp-dl">
+        <dt>Name</dt>
+        <dd>@Model.Name</dd>
+        <dt>Membership</dt>
+        <dd>@Model.Membershiptype?.Name</dd>
+    </dl>
+
+    <form asp-action="Delete" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="CustomerId" />
+        <div class="tp-btn-group">
+            <button type="submit" class="tp-btn tp-btn-danger">Delete</button>
+            <a asp-action="Index" class="tp-link-back">Back to List</a>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,67 @@
+@model TP03_EFCore_Relations_SeedData.Models.Movie
+@{
+    ViewData["Title"] = "Edit Movie";
+}
+
+<div class="tp-container">
+    <h2 class="tp-title">Edit</h2>
+    <h4 class="tp-subtitle">Movie</h4>
+    <hr />
+
+    @if (ViewBag.Errors != null)
+    {
+        <div class="tp-errors">
+            <ul>
+                @foreach (string error in ViewBag.Errors)
+                {
+                    <li>@error</li>
+                }
+            </ul>
+        </div>
+    }
+
+    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="PhotoPath" />
+
+        <div class="form-group">
+            <label asp-for="Name" class="control-label">Name</label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="MovieAdded" class="control-label">Movie Added</label>
+            <input asp-for="MovieAdded" class="form-control" type="datetime-local" />
+            <span asp-validation-for="MovieAdded" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="GenreId" class="control-label">Genre</label>
+            <select asp-for="GenreId" class="form-control" asp-items="@ViewBag.GenreId"></select>
+            <span asp-validation-for="GenreId" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label">Photo</label>
+            @if (!string.IsNullOrEmpty(Model.PhotoPath))
+            {
+                <div>
+                    <img src="@Model.PhotoPath" alt="current photo" class="tp-thumb" />
+                    <small>Current photo</small>
+                </div>
+            }
+            <input type="file" name="photo" class="form-control" accept="image/*" />
+        </div>
+
+        <div class="tp-btn-group">
+            <button type="submit" class="tp-btn tp-btn-primary">Save</button>
+            <a asp-action="Index" class="tp-link-back">Back to List</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

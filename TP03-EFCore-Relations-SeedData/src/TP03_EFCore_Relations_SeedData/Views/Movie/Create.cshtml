@@ -1,0 +1,70 @@
+@model TP03_EFCore_Relations_SeedData.Models.Movie
+@{
+    ViewData["Title"] = "Create Movie";
+}
+
+<div class="tp-container">
+    <a asp-action="Index" class="tp-link-back">Back to List</a>
+    <hr />
+
+    @if (ViewBag.Errors != null)
+    {
+        <div class="tp-errors">
+            <ul>
+                @foreach (string error in ViewBag.Errors)
+                {
+                    <li>@error</li>
+                }
+            </ul>
+        </div>
+    }
+
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+
+        <table class="tp-form-table">
+            <tr>
+                <td><label asp-for="Name" class="control-label"><strong>Name</strong></label></td>
+                <td>
+                    <input asp-for="Name" class="form-control" placeholder="Enter Movie name" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </td>
+            </tr>
+            <tr>
+                <td><label asp-for="MovieAdded" class="control-label"><strong>Movie Added :</strong></label></td>
+                <td>
+                    <input asp-for="MovieAdded" class="form-control" type="datetime-local"
+                           value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+                    <span asp-validation-for="MovieAdded" class="text-danger"></span>
+                </td>
+            </tr>
+            <tr>
+                <td><label asp-for="GenreId" class="control-label"><strong>Genre</strong></label></td>
+                <td>
+                    <select asp-for="GenreId" class="form-control" asp-items="@ViewBag.GenreId">
+                        <option value="">-- Select Genre --</option>
+                    </select>
+                    <span asp-validation-for="GenreId" class="text-danger"></span>
+                </td>
+            </tr>
+            <tr>
+                <td><label class="control-label"><strong>photo</strong></label></td>
+                <td>
+                    <input type="file" name="photo" class="form-control" accept="image/*" />
+                </td>
+            </tr>
+            <tr>
+                <td></td>
+                <td>
+                    <button type="submit" class="tp-btn tp-btn-primary">Save Info</button>
+                </td>
+            </tr>
+        </table>
+        <br />
+        <a asp-action="Index" class="tp-btn tp-btn-secondary">Back To List</a>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

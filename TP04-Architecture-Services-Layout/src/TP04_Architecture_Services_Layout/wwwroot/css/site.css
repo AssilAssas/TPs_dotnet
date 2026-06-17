@@ -1,0 +1,255 @@
+/* ========================================
+   TP04 - Architecture Services + Layout
+   Custom stylesheet
+   ======================================== */
+
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html { font-size: 16px; }
+}
+
+body {
+    margin-bottom: 70px;
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+/* ---- Navbar ---- */
+.navbar-custom {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+    border-bottom: 3px solid #e94560;
+    padding: 0.6rem 1rem;
+}
+
+.navbar-custom .navbar-brand {
+    color: #ffffff !important;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.navbar-custom .nav-link {
+    color: #c0c9d8 !important;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.navbar-custom .nav-link:hover {
+    color: #ffffff !important;
+    background-color: rgba(233, 69, 96, 0.25);
+}
+
+.navbar-custom .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.brand-icon {
+    font-size: 1.2rem;
+}
+
+/* ---- Page headers ---- */
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #e94560;
+}
+
+.page-title {
+    color: #1a1a2e;
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+h2.page-title {
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e94560;
+}
+
+h4 {
+    color: #16213e;
+    font-weight: 600;
+}
+
+/* ---- Tables ---- */
+.table-custom {
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    border: none;
+}
+
+.table-custom thead {
+    background: linear-gradient(135deg, #1a1a2e, #0f3460);
+    color: #ffffff;
+}
+
+.table-custom thead th {
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    padding: 0.85rem 1rem;
+    border: none;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+.table-custom tbody tr {
+    border-bottom: 1px solid #f0f0f0;
+    transition: background 0.15s;
+}
+
+.table-custom tbody tr:hover {
+    background-color: #f0f4ff;
+}
+
+.table-custom tbody td {
+    padding: 0.75rem 1rem;
+    vertical-align: middle;
+    border: none;
+    color: #444;
+}
+
+/* ---- Buttons ---- */
+.btn-detail {
+    background-color: #0f3460;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.3rem 0.75rem;
+    transition: background 0.2s;
+}
+
+.btn-detail:hover {
+    background-color: #e94560;
+    color: #ffffff;
+}
+
+.btn-outline-primary {
+    border-color: #0f3460;
+    color: #0f3460;
+}
+
+.btn-outline-primary:hover {
+    background-color: #0f3460;
+    color: #fff;
+}
+
+.btn-outline-secondary {
+    border-color: #6c757d;
+    color: #6c757d;
+}
+
+.btn-outline-secondary:hover {
+    background-color: #6c757d;
+    color: #fff;
+}
+
+.btn:focus, .btn:active:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #0f3460;
+}
+
+/* ---- Genre badge ---- */
+.genre-badge {
+    display: inline-block;
+    background-color: #e8f0fe;
+    color: #0f3460;
+    border: 1px solid #c5d5f5;
+    border-radius: 20px;
+    padding: 0.2rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+.genre-badge:hover {
+    background-color: #e94560;
+    color: #fff;
+    border-color: #e94560;
+}
+
+.genre-highlight {
+    color: #e94560;
+}
+
+/* ---- LINQ badge ---- */
+.badge-linq {
+    display: inline-block;
+    background-color: #e94560;
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    vertical-align: middle;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* ---- Detail card ---- */
+.detail-card {
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    border: 1px solid #e8ecf0;
+    max-width: 600px;
+}
+
+.detail-row {
+    display: flex;
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid #f0f0f0;
+    align-items: center;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    font-weight: 700;
+    color: #1a1a2e;
+    width: 140px;
+    min-width: 140px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+/* ---- Footer ---- */
+.footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background-color: #1a1a2e;
+    color: #9aa5b4;
+    font-size: 0.85rem;
+}
+
+.footer .text-muted {
+    color: #9aa5b4 !important;
+}
+
+/* ---- Alerts ---- */
+.alert-info {
+    background-color: #e8f0fe;
+    border-color: #c5d5f5;
+    color: #0f3460;
+    border-radius: 8px;
+}

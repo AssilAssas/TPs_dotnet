@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\buildMultiTargeting\TP02_EFCore_CRUD.props" />
+</Project>

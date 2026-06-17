@@ -1,0 +1,42 @@
+@model List<TP04_Architecture_Services_Layout.Models.Movie>
+@{
+    ViewData["Title"] = "Movies by Genre";
+}
+
+<div class="page-header">
+    <h2 class="page-title">Genre: <span class="genre-highlight">@ViewBag.GenreName</span></h2>
+    <a asp-controller="Movie" asp-action="Index" class="btn btn-outline-secondary">All Movies</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No movies found for this genre.</div>
+}
+else
+{
+    <table class="table table-custom">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Title</th>
+                <th>Year</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var movie in Model)
+            {
+                <tr>
+                    <td>@movie.Id</td>
+                    <td>@movie.Name</td>
+                    <td>@movie.Year</td>
+                    <td>
+                        <a asp-controller="Movie" asp-action="Details" asp-route-id="@movie.Id" class="btn btn-sm btn-detail">
+                            Details
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,32 @@
+@model TP03_EFCore_Relations_SeedData.Models.Customer
+@{
+    ViewData["Title"] = "Customer Details";
+}
+
+<div class="tp-container">
+    <h2 class="tp-title">Details</h2>
+    <h4 class="tp-subtitle">Customer</h4>
+    <hr />
+
+    <dl class="tp-dl">
+        <dt>Name</dt>
+        <dd>@Model.Name</dd>
+
+        <dt>Membership Name</dt>
+        <dd>@Model.Membershiptype?.Name</dd>
+
+        <dt>Discount Rate</dt>
+        <dd>@(Model.Membershiptype?.DiscountRate ?? 0) %</dd>
+
+        <dt>Sign Up Fee</dt>
+        <dd>@(Model.Membershiptype?.SignUpFee ?? 0) TND</dd>
+
+        <dt>Duration</dt>
+        <dd>@(Model.Membershiptype?.DurationInMonth ?? 0) month(s)</dd>
+    </dl>
+
+    <div class="tp-btn-group">
+        <a asp-action="Edit" asp-route-id="@Model.CustomerId" class="tp-btn tp-btn-primary">Edit</a>
+        <a asp-action="Index" class="tp-btn tp-btn-secondary">Back to List</a>
+    </div>
+</div>

@@ -1,0 +1,46 @@
+@model IEnumerable<TP03_EFCore_Relations_SeedData.Models.Movie>
+@{
+    ViewData["Title"] = "Movies";
+}
+
+<div class="tp-container">
+    <h2 class="tp-title">Index</h2>
+    <p><a asp-action="Create" class="tp-link-new">Create New</a></p>
+
+    <table class="tp-table">
+        <thead>
+            <tr>
+                <th>Photo</th>
+                <th>Name</th>
+                <th>Genre</th>
+                <th>Movie Added</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.PhotoPath))
+                        {
+                            <img src="@item.PhotoPath" alt="@item.Name" class="tp-thumb" />
+                        }
+                        else
+                        {
+                            <span class="tp-no-photo">No photo</span>
+                        }
+                    </td>
+                    <td>@item.Name</td>
+                    <td>@item.Genre?.GenreName</td>
+                    <td>@item.MovieAdded.ToString("dd/MM/yyyy")</td>
+                    <td class="tp-actions">
+                        <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                        <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                        <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

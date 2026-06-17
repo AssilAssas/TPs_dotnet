@@ -1,0 +1,45 @@
+@model IEnumerable<TP02_EFCore_CRUD.Models.Genre>
+@{
+    ViewData["Title"] = "Genres";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Genres</h2>
+    <a asp-action="Create" class="btn btn-primary">+ Nouveau genre</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover table-striped mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Nom</th>
+                    <th class="text-center">Nb films</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var genre in Model)
+                {
+                    <tr>
+                        <td class="text-muted small">@genre.Id</td>
+                        <td><strong>@genre.Name</strong></td>
+                        <td class="text-center">
+                            <span class="badge bg-secondary">@genre.Movies.Count</span>
+                        </td>
+                        <td class="text-end">
+                            <a asp-action="Details" asp-route-id="@genre.Id"
+                               class="btn btn-sm btn-outline-info">Détails</a>
+                            <a asp-action="Edit" asp-route-id="@genre.Id"
+                               class="btn btn-sm btn-outline-warning">Modifier</a>
+                            <a asp-action="Delete" asp-route-id="@genre.Id"
+                               class="btn btn-sm btn-outline-danger">Supprimer</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<p class="text-muted small mt-2">@Model.Count() genre(s) au total.</p>
